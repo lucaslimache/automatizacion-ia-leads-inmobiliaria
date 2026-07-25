@@ -1,0 +1,1335 @@
+{
+    "name": "Integration Webhooks, Airtable",
+    "flow": [
+        {
+            "id": 2,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": 3449057,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 0
+                },
+                "restore": {
+                    "parameters": {
+                        "hook": {
+                            "data": {
+                                "editable": "true"
+                            },
+                            "label": "aprobacion-lead"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "hook",
+                        "type": "hook:gateway-webhook",
+                        "label": "Webhook",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of results"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "leadId",
+                        "type": "text"
+                    },
+                    {
+                        "name": "decision",
+                        "type": "text"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 0
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 4,
+                            "module": "airtable:ActionGetRecord",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 9275779
+                            },
+                            "filter": {
+                                "name": "Aprobado",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{2.decision}}",
+                                            "b": "aprobado",
+                                            "o": "text:equal"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "id": "{{2.leadId}}",
+                                "base": "appRmtwPAuIAeFG9w",
+                                "table": "tblRX3EtqG0nCgM2g",
+                                "useColumnId": false
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 600,
+                                    "y": -150
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "base": {
+                                            "mode": "chose",
+                                            "label": "Inmobiliaria - Leads VIP"
+                                        },
+                                        "table": {
+                                            "mode": "chose",
+                                            "label": "Leads"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            },
+                                            "label": "Lucas's Airtable OAuth connection (User ID: usrP09BNmkmaOdGpi)"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use Column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "Record ID",
+                                        "required": true
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "createdTime",
+                                        "type": "date",
+                                        "label": "Created Time"
+                                    },
+                                    {
+                                        "name": "Leads ID",
+                                        "type": "text",
+                                        "label": "Leads ID"
+                                    },
+                                    {
+                                        "name": "Nombres",
+                                        "type": "text",
+                                        "label": "Nombres",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Email",
+                                        "type": "text",
+                                        "label": "Email"
+                                    },
+                                    {
+                                        "name": "Telefono",
+                                        "type": "number",
+                                        "label": "Telefono"
+                                    },
+                                    {
+                                        "name": "Mensaje Original",
+                                        "type": "text",
+                                        "label": "Mensaje Original",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Tipo de Propiedad",
+                                        "type": "text",
+                                        "label": "Tipo de Propiedad"
+                                    },
+                                    {
+                                        "name": "Zona de interes",
+                                        "type": "text",
+                                        "label": "Zona de interes"
+                                    },
+                                    {
+                                        "name": "Fuente",
+                                        "type": "text",
+                                        "label": "Fuente"
+                                    },
+                                    {
+                                        "name": "Presupuesto estimado",
+                                        "type": "number",
+                                        "label": "Presupuesto estimado"
+                                    },
+                                    {
+                                        "name": "Clasificacion IA",
+                                        "type": "text",
+                                        "label": "Clasificacion IA"
+                                    },
+                                    {
+                                        "name": "Score IA",
+                                        "type": "number",
+                                        "label": "Score IA"
+                                    },
+                                    {
+                                        "name": "Interacciones",
+                                        "spec": {
+                                            "label": "Record ID"
+                                        },
+                                        "type": "array",
+                                        "label": "Interacciones"
+                                    },
+                                    {
+                                        "name": "Errores",
+                                        "spec": {
+                                            "label": "Record ID"
+                                        },
+                                        "type": "array",
+                                        "label": "Errores"
+                                    },
+                                    {
+                                        "name": "Justificacion IA",
+                                        "type": "text",
+                                        "label": "Justificacion IA",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Estado",
+                                        "type": "text",
+                                        "label": "Estado"
+                                    },
+                                    {
+                                        "name": "Thread ID",
+                                        "type": "text",
+                                        "label": "Thread ID"
+                                    },
+                                    {
+                                        "name": "Fecha Creacion",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "Fecha Creacion"
+                                    },
+                                    {
+                                        "name": "Fecha Procesado por IA",
+                                        "time": false,
+                                        "type": "date",
+                                        "label": "Fecha Procesado por IA"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 6,
+                            "module": "google-email:sendAnEmail",
+                            "version": 4,
+                            "parameters": {
+                                "__IMTCONN__": 8809805
+                            },
+                            "mapper": {
+                                "to": [
+                                    "{{4.Email}}"
+                                ],
+                                "subject": "Re: Tu consulta inmobiliaria",
+                                "bodyType": "rawHtml",
+                                "content": "Hola [Nombre - burbuja de Get a Record], un asesor se va a contactar con vos a la brevedad para conversar sobre tu consulta."
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 900,
+                                    "y": -150
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "label": "My Gmail connection (lucaslimache6@gmail.com)",
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "google-email"
+                                            }
+                                        }
+                                    },
+                                    "expect": {
+                                        "to": {
+                                            "mode": "chose",
+                                            "items": [
+                                                null
+                                            ]
+                                        },
+                                        "bodyType": {
+                                            "label": "Raw HTML"
+                                        },
+                                        "attachments": {
+                                            "mode": "chose"
+                                        },
+                                        "from": {
+                                            "mode": "chose"
+                                        },
+                                        "cc": {
+                                            "mode": "chose"
+                                        },
+                                        "bcc": {
+                                            "mode": "chose"
+                                        },
+                                        "emailHeaders": {
+                                            "mode": "chose"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:google-email",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "to",
+                                        "type": "array",
+                                        "label": "To",
+                                        "required": true,
+                                        "spec": {
+                                            "type": "email",
+                                            "label": "Recipient email address",
+                                            "required": true,
+                                            "validate": true,
+                                            "name": "value"
+                                        }
+                                    },
+                                    {
+                                        "name": "subject",
+                                        "type": "text",
+                                        "label": "Subject"
+                                    },
+                                    {
+                                        "name": "bodyType",
+                                        "type": "select",
+                                        "label": "Body type",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "rawHtml",
+                                                "collection"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "attachments",
+                                        "type": "array",
+                                        "label": "Attachments",
+                                        "spec": {
+                                            "spec": [
+                                                {
+                                                    "name": "filename",
+                                                    "type": "filename",
+                                                    "label": "File name",
+                                                    "required": true,
+                                                    "semantic": "file:name"
+                                                },
+                                                {
+                                                    "name": "data",
+                                                    "type": "buffer",
+                                                    "label": "Data",
+                                                    "required": true,
+                                                    "semantic": "file:data"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Attachment",
+                                            "name": "value"
+                                        }
+                                    },
+                                    {
+                                        "name": "from",
+                                        "type": "select",
+                                        "label": "From"
+                                    },
+                                    {
+                                        "name": "cc",
+                                        "type": "array",
+                                        "label": "CC recipients",
+                                        "spec": {
+                                            "type": "email",
+                                            "label": "Recipient email address",
+                                            "name": "value"
+                                        }
+                                    },
+                                    {
+                                        "name": "bcc",
+                                        "type": "array",
+                                        "label": "BCC recipients",
+                                        "spec": {
+                                            "type": "email",
+                                            "label": "Recipient email address",
+                                            "name": "value"
+                                        }
+                                    },
+                                    {
+                                        "name": "emailHeaders",
+                                        "type": "array",
+                                        "label": "Additional email headers",
+                                        "spec": {
+                                            "spec": [
+                                                {
+                                                    "name": "key",
+                                                    "type": "text",
+                                                    "label": "Key",
+                                                    "required": true
+                                                },
+                                                {
+                                                    "name": "value",
+                                                    "type": "text",
+                                                    "label": "Value"
+                                                }
+                                            ],
+                                            "type": "collection",
+                                            "label": "Email header",
+                                            "name": "value"
+                                        }
+                                    },
+                                    {
+                                        "name": "content",
+                                        "type": "text",
+                                        "label": "Content"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 8,
+                            "module": "airtable:ActionCreateRecord",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 9275779
+                            },
+                            "mapper": {
+                                "base": "appRmtwPAuIAeFG9w",
+                                "typecast": false,
+                                "useColumnId": false,
+                                "table": "tblaGzyPEOzcjV0NO",
+                                "record": {
+                                    "fldTIxYCgfUzukBdU": [
+                                        "{{2.leadId}}"
+                                    ],
+                                    "fldfXOvKagpomCOef": "Email",
+                                    "fldZmfkSR2RDYtLGp": "Email de contacto enviado",
+                                    "fldfZggQZ0AU66QrX": "{{now}}",
+                                    "fldc5eyHMV1gJRwLE": "Enviado"
+                                }
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1200,
+                                    "y": -150
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "label": "Lucas's Airtable OAuth connection (User ID: usrP09BNmkmaOdGpi)",
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            }
+                                        }
+                                    },
+                                    "expect": {
+                                        "base": {
+                                            "label": "Inmobiliaria - Leads VIP"
+                                        },
+                                        "typecast": {
+                                            "mode": "chose"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        },
+                                        "table": {
+                                            "nested": [
+                                                {
+                                                    "name": "record",
+                                                    "spec": [
+                                                        {
+                                                            "name": "fldLYZvxH2GlYS8Sf",
+                                                            "type": "text",
+                                                            "label": "Interaccion Lead"
+                                                        },
+                                                        {
+                                                            "name": "fldTIxYCgfUzukBdU",
+                                                            "spec": {
+                                                                "label": "Record ID"
+                                                            },
+                                                            "type": "array",
+                                                            "label": "Leads"
+                                                        },
+                                                        {
+                                                            "mode": "edit",
+                                                            "name": "fldfXOvKagpomCOef",
+                                                            "type": "select",
+                                                            "label": "Canal",
+                                                            "dynamic": true,
+                                                            "options": [
+                                                                {
+                                                                    "label": "Slack",
+                                                                    "value": "Slack"
+                                                                },
+                                                                {
+                                                                    "label": "WhatsApp",
+                                                                    "value": "WhatsApp"
+                                                                },
+                                                                {
+                                                                    "label": "Email",
+                                                                    "value": "Email"
+                                                                }
+                                                            ],
+                                                            "validate": false
+                                                        },
+                                                        {
+                                                            "name": "fldZmfkSR2RDYtLGp",
+                                                            "type": "text",
+                                                            "label": "Mensaje enviado",
+                                                            "multiline": true
+                                                        },
+                                                        {
+                                                            "name": "fldrjERxLnKfDpa3X",
+                                                            "type": "text",
+                                                            "label": "Thread ID"
+                                                        },
+                                                        {
+                                                            "name": "fldfZggQZ0AU66QrX",
+                                                            "time": false,
+                                                            "type": "date",
+                                                            "label": "Fecha Envio"
+                                                        },
+                                                        {
+                                                            "mode": "edit",
+                                                            "name": "fldc5eyHMV1gJRwLE",
+                                                            "type": "select",
+                                                            "label": "Estado Envio",
+                                                            "dynamic": true,
+                                                            "options": [
+                                                                {
+                                                                    "label": "Enviado",
+                                                                    "value": "Enviado"
+                                                                },
+                                                                {
+                                                                    "label": "Pendiente Respuesta",
+                                                                    "value": "Pendiente Respuesta"
+                                                                },
+                                                                {
+                                                                    "label": "Fallido",
+                                                                    "value": "Fallido"
+                                                                }
+                                                            ],
+                                                            "validate": false
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Record"
+                                                }
+                                            ],
+                                            "label": "Interacciones"
+                                        },
+                                        "record": {
+                                            "nested": {
+                                                "fldTIxYCgfUzukBdU": {
+                                                    "mode": "chose",
+                                                    "items": [
+                                                        null
+                                                    ]
+                                                },
+                                                "fldfXOvKagpomCOef": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldc5eyHMV1gJRwLE": {
+                                                    "mode": "edit"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "typecast",
+                                        "type": "boolean",
+                                        "label": "Smart links",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use Column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "record",
+                                        "type": "collection",
+                                        "label": "Record",
+                                        "spec": [
+                                            {
+                                                "name": "fldLYZvxH2GlYS8Sf",
+                                                "type": "text",
+                                                "label": "Interaccion Lead"
+                                            },
+                                            {
+                                                "name": "fldTIxYCgfUzukBdU",
+                                                "type": "array",
+                                                "label": "Leads",
+                                                "spec": {
+                                                    "label": "Record ID",
+                                                    "name": "value"
+                                                }
+                                            },
+                                            {
+                                                "name": "fldfXOvKagpomCOef",
+                                                "type": "select",
+                                                "label": "Canal",
+                                                "mode": "edit"
+                                            },
+                                            {
+                                                "name": "fldZmfkSR2RDYtLGp",
+                                                "type": "text",
+                                                "label": "Mensaje enviado"
+                                            },
+                                            {
+                                                "name": "fldrjERxLnKfDpa3X",
+                                                "type": "text",
+                                                "label": "Thread ID"
+                                            },
+                                            {
+                                                "name": "fldfZggQZ0AU66QrX",
+                                                "type": "date",
+                                                "label": "Fecha Envio",
+                                                "time": false
+                                            },
+                                            {
+                                                "name": "fldc5eyHMV1gJRwLE",
+                                                "type": "select",
+                                                "label": "Estado Envio",
+                                                "mode": "edit"
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "createdTime",
+                                        "type": "date",
+                                        "label": "Created Time"
+                                    },
+                                    {
+                                        "name": "Interaccion Lead",
+                                        "label": "Interaccion Lead",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Leads",
+                                        "label": "Leads",
+                                        "type": "array",
+                                        "spec": {
+                                            "label": "Record ID"
+                                        }
+                                    },
+                                    {
+                                        "name": "Canal",
+                                        "label": "Canal",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Mensaje enviado",
+                                        "label": "Mensaje enviado",
+                                        "type": "text",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Thread ID",
+                                        "label": "Thread ID",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Fecha Envio",
+                                        "label": "Fecha Envio",
+                                        "type": "date",
+                                        "time": false
+                                    },
+                                    {
+                                        "name": "Estado Envio",
+                                        "label": "Estado Envio",
+                                        "type": "text"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 9,
+                            "module": "airtable:ActionUpdateRecords",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 9275779
+                            },
+                            "mapper": {
+                                "base": "appRmtwPAuIAeFG9w",
+                                "typecast": false,
+                                "useColumnId": false,
+                                "table": "tblRX3EtqG0nCgM2g",
+                                "id": "{{2.leadId}}",
+                                "record": {
+                                    "fldG8Q1lUO2AULySv": "Contactado"
+                                }
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 1500,
+                                    "y": -150
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "label": "Lucas's Airtable OAuth connection (User ID: usrP09BNmkmaOdGpi)",
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            }
+                                        }
+                                    },
+                                    "expect": {
+                                        "base": {
+                                            "label": "Inmobiliaria - Leads VIP"
+                                        },
+                                        "typecast": {
+                                            "mode": "chose"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        },
+                                        "table": {
+                                            "label": "Leads"
+                                        },
+                                        "record": {
+                                            "nested": {
+                                                "fldu7xKjDcg5pZJzp": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldoRhXj9zSZSFZk6": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldKokzonKPCVisqk": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldUSCOmiW5YWy9Jh": {
+                                                    "mode": "chose"
+                                                },
+                                                "fldABt801TZHYjTFs": {
+                                                    "mode": "chose"
+                                                },
+                                                "fldG8Q1lUO2AULySv": {
+                                                    "mode": "edit"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "typecast",
+                                        "type": "boolean",
+                                        "label": "Smart links",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use Column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "Record ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "record",
+                                        "type": "collection",
+                                        "label": "Record",
+                                        "spec": [
+                                            {
+                                                "name": "fldE3rBrwWX6UvNhc",
+                                                "type": "text",
+                                                "label": "Leads ID"
+                                            },
+                                            {
+                                                "name": "fld8DHVVIT6JbOZg3",
+                                                "type": "text",
+                                                "label": "Nombres"
+                                            },
+                                            {
+                                                "name": "fld0DZoLVPuhC2uid",
+                                                "type": "text",
+                                                "label": "Email"
+                                            },
+                                            {
+                                                "name": "fldBao1F2EWuIcghX",
+                                                "type": "number",
+                                                "label": "Telefono"
+                                            },
+                                            {
+                                                "name": "fldCvGLD8WgMdHPM3",
+                                                "type": "text",
+                                                "label": "Mensaje Original"
+                                            },
+                                            {
+                                                "name": "fldu7xKjDcg5pZJzp",
+                                                "type": "select",
+                                                "label": "Tipo de Propiedad",
+                                                "mode": "edit"
+                                            },
+                                            {
+                                                "name": "fldTlhXEB9q2FvpOw",
+                                                "type": "text",
+                                                "label": "Zona de interes"
+                                            },
+                                            {
+                                                "name": "fldoRhXj9zSZSFZk6",
+                                                "type": "select",
+                                                "label": "Fuente",
+                                                "mode": "edit"
+                                            },
+                                            {
+                                                "name": "fld4BuNR2GjW85Fpo",
+                                                "type": "number",
+                                                "label": "Presupuesto estimado"
+                                            },
+                                            {
+                                                "name": "fldKokzonKPCVisqk",
+                                                "type": "select",
+                                                "label": "Clasificacion IA",
+                                                "mode": "edit"
+                                            },
+                                            {
+                                                "name": "fldn38joF7izy8tt4",
+                                                "type": "number",
+                                                "label": "Score IA"
+                                            },
+                                            {
+                                                "name": "fldUSCOmiW5YWy9Jh",
+                                                "type": "array",
+                                                "label": "Interacciones",
+                                                "spec": {
+                                                    "label": "Record ID",
+                                                    "name": "value"
+                                                }
+                                            },
+                                            {
+                                                "name": "fldABt801TZHYjTFs",
+                                                "type": "array",
+                                                "label": "Errores",
+                                                "spec": {
+                                                    "label": "Record ID",
+                                                    "name": "value"
+                                                }
+                                            },
+                                            {
+                                                "name": "fldHmEqzo9flQeMuU",
+                                                "type": "text",
+                                                "label": "Justificacion IA"
+                                            },
+                                            {
+                                                "name": "fldG8Q1lUO2AULySv",
+                                                "type": "select",
+                                                "label": "Estado",
+                                                "mode": "edit"
+                                            },
+                                            {
+                                                "name": "fldIN2VovNu1wP6hF",
+                                                "type": "text",
+                                                "label": "Thread ID"
+                                            },
+                                            {
+                                                "name": "fld84CkcSokeiXqSJ",
+                                                "type": "date",
+                                                "label": "Fecha Creacion",
+                                                "time": false
+                                            },
+                                            {
+                                                "name": "fldayAtheXh5YJQfC",
+                                                "type": "date",
+                                                "label": "Fecha Procesado por IA",
+                                                "time": false
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "interface": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "ID"
+                                    },
+                                    {
+                                        "name": "createdTime",
+                                        "type": "date",
+                                        "label": "Created Time"
+                                    },
+                                    {
+                                        "name": "Leads ID",
+                                        "label": "Leads ID",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Nombres",
+                                        "label": "Nombres",
+                                        "type": "text",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Email",
+                                        "label": "Email",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Telefono",
+                                        "label": "Telefono",
+                                        "type": "number"
+                                    },
+                                    {
+                                        "name": "Mensaje Original",
+                                        "label": "Mensaje Original",
+                                        "type": "text",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Tipo de Propiedad",
+                                        "label": "Tipo de Propiedad",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Zona de interes",
+                                        "label": "Zona de interes",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Fuente",
+                                        "label": "Fuente",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Presupuesto estimado",
+                                        "label": "Presupuesto estimado",
+                                        "type": "number"
+                                    },
+                                    {
+                                        "name": "Clasificacion IA",
+                                        "label": "Clasificacion IA",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Score IA",
+                                        "label": "Score IA",
+                                        "type": "number"
+                                    },
+                                    {
+                                        "name": "Interacciones",
+                                        "label": "Interacciones",
+                                        "type": "array",
+                                        "spec": {
+                                            "label": "Record ID"
+                                        }
+                                    },
+                                    {
+                                        "name": "Errores",
+                                        "label": "Errores",
+                                        "type": "array",
+                                        "spec": {
+                                            "label": "Record ID"
+                                        }
+                                    },
+                                    {
+                                        "name": "Justificacion IA",
+                                        "label": "Justificacion IA",
+                                        "type": "text",
+                                        "multiline": true
+                                    },
+                                    {
+                                        "name": "Estado",
+                                        "label": "Estado",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Thread ID",
+                                        "label": "Thread ID",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "Fecha Creacion",
+                                        "label": "Fecha Creacion",
+                                        "type": "date",
+                                        "time": false
+                                    },
+                                    {
+                                        "name": "Fecha Procesado por IA",
+                                        "label": "Fecha Procesado por IA",
+                                        "type": "date",
+                                        "time": false
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 5,
+                            "module": "airtable:ActionUpdateRecords",
+                            "version": 3,
+                            "parameters": {
+                                "__IMTCONN__": 9275779
+                            },
+                            "filter": {
+                                "name": "Rechazado",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{2.decision}}",
+                                            "b": "rechazado",
+                                            "o": "text:equal"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "id": "{{2.leadId}}",
+                                "base": "appRmtwPAuIAeFG9w",
+                                "table": "tblRX3EtqG0nCgM2g",
+                                "record": {
+                                    "fldG8Q1lUO2AULySv": "Rechazado"
+                                },
+                                "typecast": false,
+                                "useColumnId": false
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 600,
+                                    "y": 150
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "base": {
+                                            "label": "Inmobiliaria - Leads VIP"
+                                        },
+                                        "table": {
+                                            "label": "Leads"
+                                        },
+                                        "record": {
+                                            "nested": {
+                                                "fldABt801TZHYjTFs": {
+                                                    "mode": "chose"
+                                                },
+                                                "fldG8Q1lUO2AULySv": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldKokzonKPCVisqk": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldUSCOmiW5YWy9Jh": {
+                                                    "mode": "chose"
+                                                },
+                                                "fldoRhXj9zSZSFZk6": {
+                                                    "mode": "edit"
+                                                },
+                                                "fldu7xKjDcg5pZJzp": {
+                                                    "mode": "edit"
+                                                }
+                                            }
+                                        },
+                                        "typecast": {
+                                            "mode": "chose"
+                                        },
+                                        "useColumnId": {
+                                            "mode": "chose"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "airtable3"
+                                            },
+                                            "label": "Lucas's Airtable OAuth connection (User ID: usrP09BNmkmaOdGpi)"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:airtable3,airtable2",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "base",
+                                        "type": "select",
+                                        "label": "Base",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "typecast",
+                                        "type": "boolean",
+                                        "label": "Smart links",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "useColumnId",
+                                        "type": "boolean",
+                                        "label": "Use Column ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "table",
+                                        "type": "select",
+                                        "label": "Table",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "Record ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "record",
+                                        "spec": [
+                                            {
+                                                "name": "fldE3rBrwWX6UvNhc",
+                                                "type": "text",
+                                                "label": "Leads ID"
+                                            },
+                                            {
+                                                "name": "fld8DHVVIT6JbOZg3",
+                                                "type": "text",
+                                                "label": "Nombres"
+                                            },
+                                            {
+                                                "name": "fld0DZoLVPuhC2uid",
+                                                "type": "text",
+                                                "label": "Email"
+                                            },
+                                            {
+                                                "name": "fldBao1F2EWuIcghX",
+                                                "type": "number",
+                                                "label": "Telefono"
+                                            },
+                                            {
+                                                "name": "fldCvGLD8WgMdHPM3",
+                                                "type": "text",
+                                                "label": "Mensaje Original"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldu7xKjDcg5pZJzp",
+                                                "type": "select",
+                                                "label": "Tipo de Propiedad"
+                                            },
+                                            {
+                                                "name": "fldTlhXEB9q2FvpOw",
+                                                "type": "text",
+                                                "label": "Zona de interes"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldoRhXj9zSZSFZk6",
+                                                "type": "select",
+                                                "label": "Fuente"
+                                            },
+                                            {
+                                                "name": "fld4BuNR2GjW85Fpo",
+                                                "type": "number",
+                                                "label": "Presupuesto estimado"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldKokzonKPCVisqk",
+                                                "type": "select",
+                                                "label": "Clasificacion IA"
+                                            },
+                                            {
+                                                "name": "fldn38joF7izy8tt4",
+                                                "type": "number",
+                                                "label": "Score IA"
+                                            },
+                                            {
+                                                "name": "fldUSCOmiW5YWy9Jh",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "label": "Record ID"
+                                                },
+                                                "type": "array",
+                                                "label": "Interacciones"
+                                            },
+                                            {
+                                                "name": "fldABt801TZHYjTFs",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "label": "Record ID"
+                                                },
+                                                "type": "array",
+                                                "label": "Errores"
+                                            },
+                                            {
+                                                "name": "fldHmEqzo9flQeMuU",
+                                                "type": "text",
+                                                "label": "Justificacion IA"
+                                            },
+                                            {
+                                                "mode": "edit",
+                                                "name": "fldG8Q1lUO2AULySv",
+                                                "type": "select",
+                                                "label": "Estado"
+                                            },
+                                            {
+                                                "name": "fldIN2VovNu1wP6hF",
+                                                "type": "text",
+                                                "label": "Thread ID"
+                                            },
+                                            {
+                                                "name": "fld84CkcSokeiXqSJ",
+                                                "time": false,
+                                                "type": "date",
+                                                "label": "Fecha Creacion"
+                                            },
+                                            {
+                                                "name": "fldayAtheXh5YJQfC",
+                                                "time": false,
+                                                "type": "date",
+                                                "label": "Fecha Procesado por IA"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Record"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}

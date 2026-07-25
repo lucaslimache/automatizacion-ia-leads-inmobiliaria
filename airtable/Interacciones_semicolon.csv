@@ -1,0 +1,4 @@
+Interaccion ID;Lead (link);Canal;Mensaje Enviado;Thread ID;Fecha Envio;Estado Envio
+INT-001;LEAD-001;Gmail;Notificacion de aprobacion enviada al equipo comercial para lead VIP;thread_gmail_001;2026-07-20T10:16:00;Enviado
+INT-002;LEAD-001;WhatsApp;Plantilla 'contacto_inicial_vip' enviada al cliente tras aprobacion;thread_wa_001;2026-07-20T10:45:00;Enviado
+INT-003;LEAD-004;Slack;Alerta en canal #ventas-vip con resumen de IA para aprobacion;thread_slack_004;2026-07-21T09:06:00;Pendiente Respuesta

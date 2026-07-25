@@ -1,0 +1,3 @@
+Error ID;Lead (link);Tipo de Error;Detalle del Error;Reintentos;Resuelto;Fecha
+ERR-001;LEAD-003;Validacion de Datos;Campos obligatorios vacios: Nombre y Mensaje Original no recibidos desde el formulario;0;FALSE;2026-07-20T11:40:05
+ERR-002;LEAD-002;API IA Timeout;"La API de Claude no respondio dentro del limite de 15s en el primer intento; se reintento automaticamente";1;TRUE;2026-07-20T11:02:10
